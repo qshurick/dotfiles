@@ -62,3 +62,45 @@ augroup vimrc-incsearch-highlight
   autocmd CmdlineLeave /,\? :set nohlsearch
 augroup END
 
+" Helper function to work with GIT
+" quick review of the changes
+"
+" gt gT: switch between tabs
+" [c ]c: navigate between changes
+" <Lead>ts - show tab with git diff for the current file
+" <Lead>tc - close tab
+" <Lead>tz - toggle diff folds (to see whole file vs only changes)
+
+" Open new tab with the git diff of the current file
+function! s:SeeDiff()
+    tab split
+    let l:current_file = expand('%')
+    let l:current_syntax = &syntax
+    vert new
+    set buftype=nofile
+    let &l:syntax=l:current_syntax
+    execute 'read !git show HEAD:' . shellescape(l:current_file)
+    0d_
+    diffthis
+    wincmd p
+    diffthis
+endfunction
+nnoremap <silent> <Leader>ts :call <SID>SeeDiff()<CR>
+
+" close current tab
+nnoremap <silent> <Leader>tc :tabclose<CR>
+
+" Toggle the diff folding
+function! s:ToggleDiffFold()
+    let l:current_context = matchstr(&diffopt, 'context:\zs\d\+')
+    let l:items = split(&diffopt, ',')
+    call filter(l:items, 'v:val !~# "^context:"')
+    if l:current_context == 999999
+        call add(l:items, 'context:6')
+    else
+        call add(l:items, 'context:' . 999999)
+    endif
+    let &diffopt = join(l:items, ',')
+endfunction
+nnoremap <silent> <Leader>tz :call <SID>ToggleDiffFold()<CR>
+
