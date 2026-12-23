@@ -104,39 +104,4 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- preview git diff in a tab
-local function see_diff()
-  vim.cmd("tab split")
-  local current_file = vim.fn.expand("%")
-  local current_filetype = vim.bo.filetype
-  vim.cmd("vert new")
-  vim.bo.buftype = "nofile"
-  vim.bo.bufhidden = "wipe"
-  vim.bo.filetype = current_filetype
-  vim.cmd("read !git show HEAD: " .. vim.fn.shellescape("./" .. current_file))
-  vim.cmd("0d_")
-  vim.cmd("diffthis")
-  vim.cmd("wincmd p")
-  vim.cmd("diffthis")
-end
-vim.keymap.set("n", "<Leader>ts", see_diff, { desc = "Open the tab with the git diff for the current file" })
-vim.keymap.set("n", "<Leader>tc", function() vim.cmd("tabclose") end, { desc = "Close tab (paired with ts/tz)" })
-local function toggle_diff_fold()
-  local diffopt = vim.opt.diffopt:get()
-  local is_expanded = vim.tbl_contains(diffopt, "context:999999")
-  local items = {}
-  for _,pair in ipairs(diffopt)
-  do
-    if not vim.startswith(pair, "context:") then
-      table.insert(items, pair)
-    end
-  end
-  if is_expanded then
-    table.insert(items, "context:6")
-  else
-    table.insert(items, "context:999999")
-  end
-  vim.opt.diffopt = table.concat(items, ",")
-end
-vim.keymap.set("n", "<Leader>tz", toggle_diff_fold, { desc = "Toggle the diff folds" })
-
+require("gitdiff")
