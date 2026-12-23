@@ -96,6 +96,7 @@ vim.keymap.set("i", "{<CR>", "{<CR>}<Esc>O<TAB>")
 
 -- custom tabs
 vim.api.nvim_create_autocmd("FileType", {
+  group = group,
   pattern = { "lua", "c" },
   callback = function()
     vim.opt_local.shiftwidth = 2
@@ -105,3 +106,4 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 require("gitdiff")
+require("jumps")
