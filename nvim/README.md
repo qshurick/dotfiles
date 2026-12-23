@@ -6,7 +6,7 @@
 ln -s ~/projects/dotfiles/nvim ~/.config/nvim
 ```
 
-## Colorscheme
+## Colorscheme (old)
 
 [Everforest](https://github.com/sainnhe/everforest.git) is a cool one.
 
