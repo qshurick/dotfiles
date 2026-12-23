@@ -1,5 +1,9 @@
 vim.opt.encoding = "utf-8"
 
+vim.pack.add({
+  "https://github.com/aklt/plantuml-syntax",
+})
+
 local group = vim.api.nvim_create_augroup("qshurick", { clear = true })
 
 -- style

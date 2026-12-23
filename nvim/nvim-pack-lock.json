@@ -1,0 +1,8 @@
+{
+  "plugins": {
+    "plantuml-syntax": {
+      "rev": "c14231d4f86645d9e8b291eae18bee5a7bc4a0fa",
+      "src": "https://github.com/aklt/plantuml-syntax"
+    }
+  }
+}
