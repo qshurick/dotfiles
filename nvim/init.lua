@@ -105,5 +105,5 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-require("gitdiff")
-require("jumps")
+require("qshurick.gitdiff")
+require("qshurick.jumps")
