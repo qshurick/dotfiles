@@ -1,5 +1,7 @@
 vim.opt.encoding = "utf-8"
 
+local group = vim.api.nvim_create_augroup("qshurick", { clear = true })
+
 -- style
 
 vim.opt.background = "dark"
@@ -70,18 +72,20 @@ vim.keymap.set("n", "<C-C>", function()
   vim.notify("Copied: " .. path)
 end, { desc = "Copy current file full path" })
 
+-- start replacing current selection
+vim.keymap.set("x", "r", "*:%s//", { remap = true, desc = "Replace selection in file" })
+
 -- select search
 -- when searching with `/` it highlights all entries and allows the navigations
 -- with C-G and C-T
 vim.opt.hlsearch = false
-local in_search_highlight_group = vim.api.nvim_create_augroup("vimrc-incsearch-highlight", { clear = true })
 vim.api.nvim_create_autocmd("CmdlineEnter", {
-  group = in_search_highlight_group,
+  group = group,
   pattern = { "/", "\\?" },
   callback = function() vim.opt.hlsearch = true end,
 })
 vim.api.nvim_create_autocmd("CmdlineLeave", {
-  group = in_search_highlight_group,
+  group = group,
   pattern = { "/", "\\?" },
   callback = function() vim.opt.hlsearch = false end,
 })
