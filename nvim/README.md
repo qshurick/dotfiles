@@ -1,6 +1,6 @@
 # VIM configuration
 
-## Sestup system
+## Setup system
 
 ```shell
 ln -s ~/projects/dotfiles/nvim ~/.config/nvim
