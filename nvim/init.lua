@@ -78,7 +78,7 @@ vim.keymap.set("n", "<C-C>", function()
 end, { desc = "Copy current file full path" })
 
 -- start replacing current selection
-vim.keymap.set("x", "r", "*:%s//", { remap = true, desc = "Replace selection in file" })
+vim.keymap.set("x", "r", "*:%s/<C-R>///g<LEFT><LEFT>", { remap = true, desc = "Replace selection in file" })
 
 -- select search
 -- when searching with `/` it highlights all entries and allows the navigations
