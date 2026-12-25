@@ -35,17 +35,6 @@ vim.opt.smarttab = true
 vim.opt.expandtab = true
 vim.opt.autoindent = true
 
--- START: autocomplete
-
--- search done into subfolders
--- provides tab-completion for all file-related tasks
-vim.opt.path:append("**")
-
--- display all matching files when we tab complete
-vim.opt.wildmenu = true
-
--- END: autocomplete
-
 -- status line
 vim.opt.laststatus = 2
 local current_status_line = vim.api.nvim_get_hl(0, { name = "StatusLine" })
@@ -77,9 +66,6 @@ vim.keymap.set("n", "<C-C>", function()
   vim.notify("Copied: " .. path)
 end, { desc = "Copy current file full path" })
 
--- start replacing current selection
-vim.keymap.set("x", "r", "*:%s/<C-R>///g<LEFT><LEFT>", { remap = true, desc = "Replace selection in file" })
-
 -- select search
 -- when searching with `/` it highlights all entries and allows the navigations
 -- with C-G and C-T
@@ -95,10 +81,6 @@ vim.api.nvim_create_autocmd("CmdlineLeave", {
   callback = function() vim.opt.hlsearch = false end,
 })
 
--- autoclose braces
-vim.keymap.set("i", "{", "{}<Left>")
-vim.keymap.set("i", "{<CR>", "{<CR>}<Esc>O<TAB>")
-
 -- custom tabs
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
@@ -109,6 +91,63 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.tabstop = 2
   end,
 })
+
+
+
+-- ============================================================
+-- ============================================================
+--
+-- Auto complete
+--
+-- ============================================================
+-- ============================================================
+-- search done into subfolders
+-- provides tab-completion for all file-related tasks
+vim.opt.path:append("**")
+
+-- display all matching files when we tab complete
+vim.opt.wildmenu = true
+
+
+
+-- ============================================================
+-- ============================================================
+--
+-- Improve text editing
+--
+-- Collection of functions and mapping to speed up often used
+-- combination during the editing
+--
+-- ============================================================
+-- ============================================================
+
+-- reformat to specified width
+local function reformat_to_set_width()
+  local width = vim.fn.input("width: ")
+  local current_width = vim.bo.textwidth
+  vim.bo.textwidth = tonumber(width)
+  vim.cmd("normal! gq")
+  vim.bo.textwidth = current_width
+end
+
+vim.keymap.set("x", "<Leader>q", reformat_to_set_width)
+
+-- autoclose braces
+vim.keymap.set("i", "{", "{}<Left>")
+vim.keymap.set("i", "{<CR>", "{<CR>}<Esc>O<TAB>")
+
+-- start replacing current selection
+vim.keymap.set("x", "r", "*:%s/<C-R>///g<LEFT><LEFT>", { remap = true, desc = "Replace selection in file" })
+
+
+
+-- ============================================================
+-- ============================================================
+--
+-- Import the custom configuration
+--
+-- ============================================================
+-- ============================================================
 
 require("qshurick.gitdiff")
 require("qshurick.jumps")
