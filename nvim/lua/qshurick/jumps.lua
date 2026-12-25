@@ -12,5 +12,5 @@ local function jump()
   end
 
 vim.keymap.set("n", "nn", jump, { desc = "Remember a place and jump back to it once" })
-vim.keymap.set("i", "<C-N>", jump, { desc = "Remember a place and jump back to it once" })
+vim.keymap.set("i", "<C-H>", jump, { desc = "Remember a place and jump back to it once" })
 
